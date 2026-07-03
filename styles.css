@@ -154,6 +154,37 @@ button, input, textarea, select { font: inherit; }
 .calc-result { color: var(--white); background: linear-gradient(145deg, var(--violet), #7358ff); }
 .result-number { display: block; margin: 22px 0 8px; font-size: 66px; font-weight: 850; line-height: 1; }
 .calc-message { margin: 0; color: #eceaff; }
+.chance-results { margin-top: 52px; padding-top: 46px; border-top: 1px solid var(--line); scroll-margin-top: 95px; }
+.chance-results-heading { display: flex; margin-bottom: 26px; align-items: end; justify-content: space-between; gap: 24px; }
+.chance-results-heading h2 { margin: 5px 0 7px; font-size: clamp(29px, 4vw, 42px); line-height: 1.1; letter-spacing: -.025em; }
+.chance-results-heading p { margin: 0; color: var(--muted); }
+.section-kicker { color: var(--violet); font-size: 11px; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
+.chance-legend { display: flex; gap: 16px; flex-shrink: 0; color: var(--muted); font-size: 12px; }
+.chance-legend span { display: flex; align-items: center; gap: 7px; }
+.chance-legend i { width: 9px; height: 9px; border-radius: 50%; }
+.budget-dot { background: #35a563; }
+.paid-dot { background: var(--orange); }
+.chance-specialty-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.chance-specialty-card { position: relative; display: flex; min-height: 310px; padding: 24px; overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: 12px; flex-direction: column; transition: 170ms; }
+.chance-specialty-card::before { position: absolute; top: 0; right: 0; left: 0; height: 4px; content: ""; }
+.chance-specialty-card.budget::before { background: #35a563; }
+.chance-specialty-card.paid::before { background: var(--orange); }
+.chance-specialty-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.chance-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.chance-status { padding: 6px 9px; border-radius: 999px; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+.budget .chance-status { color: #1d6038; background: #e3f6e9; }
+.paid .chance-status { color: #8d430f; background: #fff0e5; }
+.chance-specialty-card h3 { margin: 18px 0 7px; font-size: 24px; line-height: 1.2; }
+.chance-specialty-card > p { margin: 0; color: var(--muted); font-size: 13px; }
+.chance-card-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 22px; }
+.chance-card-meta span { padding: 11px; background: var(--paper); border-radius: 8px; }
+.chance-card-meta small { display: block; min-height: 30px; color: var(--muted); font-size: 10px; line-height: 1.3; }
+.chance-card-meta strong { display: block; margin-top: 5px; font-size: 18px; }
+.chance-more { margin-top: auto; padding-top: 20px; color: var(--violet); font-size: 13px; font-weight: 800; }
+.chance-disclaimer { margin: 23px 0 0; padding: 15px 18px; color: #777b8b; background: #eceef4; border-radius: 8px; font-size: 12px; }
+.chance-empty { grid-column: 1 / -1; padding: 38px; text-align: center; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+.chance-empty strong { font-size: 24px; }
+.chance-empty p { margin: 8px 0 22px; color: var(--muted); }
 
 .site-footer { padding: 52px 0 26px; color: #d7d9e2; background: var(--ink); }
 .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 50px; }
@@ -301,8 +332,10 @@ button, input, textarea, select { font: inherit; }
   .nav-admin { margin-top: 7px; text-align: center; }
   .hero-title-row { flex-direction: column; }
   .program-grid, .faculty-grid, .contact-grid { grid-template-columns: 1fr; }
+  .chance-specialty-list { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .catalog-intro, .admin-title, .admin-tools, .admin-record { align-items: flex-start; flex-direction: column; }
+  .chance-results-heading { align-items: flex-start; flex-direction: column; }
   .admin-record .record-actions { justify-content: flex-start; }
 }
 
@@ -315,6 +348,8 @@ button, input, textarea, select { font: inherit; }
   .specialty-grid { grid-template-columns: 1fr; }
   .section-heading { align-items: flex-start; flex-direction: column; }
   .score-grid { grid-template-columns: 1fr; }
+  .chance-card-meta { grid-template-columns: 1fr; }
+  .chance-card-meta small { min-height: auto; }
   .fact-grid, .admin-form-grid { grid-template-columns: 1fr; }
   .admin-form-grid .wide { grid-column: auto; }
   .login-brand-panel { min-height: 320px; padding: 28px; }

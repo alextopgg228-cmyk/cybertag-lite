@@ -178,6 +178,9 @@
     const chanceForm = document.querySelector("[data-chance-form]");
     const chanceNumber = document.querySelector("[data-chance-number]");
     const chanceMessage = document.querySelector("[data-chance-message]");
+    const resultsSection = document.querySelector("[data-chance-results]");
+    const resultsSummary = document.querySelector("[data-chance-summary]");
+    const resultsList = document.querySelector("[data-chance-list]");
     if (!chanceForm || !chanceNumber || !chanceMessage) return;
 
     chanceForm.addEventListener("submit", (event) => {
@@ -186,11 +189,69 @@
       if (scores.some((score) => !Number.isFinite(score) || score < 0 || score > 100)) return;
       const average = scores.reduce((sum, score) => sum + score, 0) / scores.length;
       chanceNumber.textContent = average.toFixed(1);
-      chanceMessage.textContent = average >= 66
-        ? "Средний балл выше проходного уровня большинства программ. Шансы на бюджет хорошие."
-        : average >= 52
-          ? "Есть подходящие программы и хорошие варианты платного обучения."
-          : "Рекомендуем рассмотреть программы с более низким проходным баллом и платные места.";
+
+      if (!store || !resultsSection || !resultsSummary || !resultsList) {
+        chanceMessage.textContent = "Средний балл рассчитан.";
+        return;
+      }
+
+      const matches = store.load().specialties.map((specialty) => {
+        const budgetScore = Number(specialty.budgetScore) || 0;
+        const paidScore = Number(specialty.paidScore) || 0;
+        const budgetPassed = Number(specialty.budgetPlaces) > 0 && budgetScore > 0 && average >= budgetScore;
+        const paidPassed = Number(specialty.paidPlaces) > 0 && paidScore > 0 && average >= paidScore;
+        if (!budgetPassed && !paidPassed) return null;
+        const admissionType = budgetPassed ? "budget" : "paid";
+        const threshold = budgetPassed ? budgetScore : paidScore;
+        return {
+          ...specialty,
+          admissionType,
+          threshold,
+          places: budgetPassed ? specialty.budgetPlaces : specialty.paidPlaces,
+          gap: average - threshold
+        };
+      }).filter(Boolean).sort((left, right) => {
+        if (left.admissionType !== right.admissionType) return left.admissionType === "budget" ? -1 : 1;
+        return right.threshold - left.threshold;
+      });
+
+      const budgetCount = matches.filter((item) => item.admissionType === "budget").length;
+      const paidCount = matches.length - budgetCount;
+      resultsSection.hidden = false;
+
+      if (!matches.length) {
+        chanceMessage.textContent = "Подходящих специальностей по указанному среднему баллу не найдено.";
+        resultsSummary.textContent = "Попробуйте повысить результаты экзаменов или уточните варианты поступления в приёмной комиссии.";
+        resultsList.innerHTML = `
+          <div class="chance-empty">
+            <strong>Пока нет подходящих вариантов</strong>
+            <p>Минимальный проходной уровень среди специальностей выше рассчитанного среднего балла.</p>
+            <a class="button secondary" href="${root}contacts/">Связаться с приёмной комиссией</a>
+          </div>`;
+      } else {
+        chanceMessage.textContent = `Найдено подходящих специальностей: ${matches.length}.`;
+        resultsSummary.textContent = `Подходят ${matches.length}: на бюджет — ${budgetCount}, только на платное — ${paidCount}.`;
+        resultsList.innerHTML = matches.map((specialty) => {
+          const isBudget = specialty.admissionType === "budget";
+          return `
+            <a class="chance-specialty-card ${isBudget ? "budget" : "paid"}" href="${root}specialties/details/?id=${encodeURIComponent(specialty.id)}">
+              <div class="chance-card-top">
+                <span class="program-code">${escapeHtml(specialty.code)}</span>
+                <span class="chance-status">${isBudget ? "Проходите на бюджет" : "Доступно платное"}</span>
+              </div>
+              <h3>${escapeHtml(specialty.name)}</h3>
+              <p>${escapeHtml(specialty.studyForm)} · ${escapeHtml(specialty.duration)}</p>
+              <div class="chance-card-meta">
+                <span><small>Проходной балл</small><strong>${escapeHtml(specialty.threshold)}</strong></span>
+                <span><small>Запас баллов</small><strong>+${specialty.gap.toFixed(1)}</strong></span>
+                <span><small>${isBudget ? "Бюджетных" : "Платных"} мест</small><strong>${escapeHtml(specialty.places)}</strong></span>
+              </div>
+              <span class="chance-more">Подробнее о специальности →</span>
+            </a>`;
+        }).join("");
+      }
+
+      resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
 
