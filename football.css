@@ -1,0 +1,272 @@
+.football-callout,
+.football-hero {
+  color: #fff;
+  background-color: #11251e;
+  background-image: linear-gradient(90deg, #132820 9%, #132820eb 34%, #13282021 75%), url("assets/sgus/football-tournament.webp");
+  background-position: center, right 60%;
+  background-repeat: no-repeat;
+  background-size: cover, auto 155%;
+}
+
+.football-callout {
+  margin-top: clamp(24px, 4vw, 46px);
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.football-callout-content {
+  max-width: 610px;
+  padding: clamp(24px, 5vw, 54px);
+}
+
+.football-date {
+  margin: 0;
+  color: var(--mint);
+  font-size: .85rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.football-callout h2 {
+  margin: 8px 0 0;
+  font-size: clamp(2rem, 4.8vw, 3.35rem);
+  line-height: 1.06;
+  letter-spacing: -.035em;
+}
+
+.football-callout-content > p:not(.football-date),
+.football-hero-content > p:not(.football-date) {
+  margin: 14px 0 24px;
+  color: #e6efe8;
+}
+
+.football-hero {
+  background-size: cover, auto 150%;
+}
+
+.football-hero-content {
+  padding-block: clamp(48px, 8vw, 105px);
+}
+
+.football-hero h1 {
+  margin: 10px 0 0;
+  font-size: clamp(2.4rem, 8vw, 6rem);
+  line-height: .96;
+  letter-spacing: -.055em;
+}
+
+.football-hero-content > p:not(.football-date) {
+  max-width: 405px;
+  margin-block: 22px 26px;
+  font-size: 1.125rem;
+}
+
+.football-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.football-button {
+  gap: 12px;
+  color: #132820;
+  background: var(--mint);
+  border-color: var(--mint);
+}
+
+.football-button:hover {
+  background: #d3ffb2;
+  border-color: #d3ffb2;
+}
+
+.football-text-link {
+  padding-block: 9px;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.football-text-link span {
+  margin-left: .35em;
+}
+
+.football-content {
+  padding-block: clamp(32px, 6vw, 76px);
+}
+
+.football-section {
+  scroll-margin-top: 116px;
+}
+
+.football-section + .football-section {
+  margin-top: clamp(40px, 6vw, 74px);
+}
+
+.football-section h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -.026em;
+}
+
+.football-section-note,
+.football-legend {
+  color: #555b69;
+}
+
+.football-section-note {
+  max-width: 55ch;
+  margin: 10px 0 20px;
+}
+
+.football-legend {
+  margin: 16px 0 0;
+  font-size: .875rem;
+}
+
+.football-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+
+.football-card {
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.football-day,
+.football-group {
+  padding: 18px 22px;
+}
+
+.football-day {
+  color: var(--white);
+  background: #1d382b;
+}
+
+.football-day h3,
+.football-group {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+
+.football-day p {
+  margin: 6px 0 0;
+  color: var(--mint);
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.football-group {
+  color: #1d382b;
+  background: #e8f4e3;
+}
+
+.football-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.football-table :is(th, td) {
+  padding: 10px 12px;
+  text-align: left;
+  border-top: 1px solid var(--line);
+}
+
+.football-table thead {
+  color: #555b69;
+  background: #f7f8fb;
+  font-size: .8125rem;
+}
+
+.football-table :is(th, td):first-child {
+  padding-left: 22px;
+}
+
+.football-matches td {
+  padding-block: 9px;
+  vertical-align: middle;
+  font-weight: 700;
+}
+
+.football-matches td:first-child {
+  width: 5.5rem;
+  color: #1c533b;
+  white-space: nowrap;
+}
+
+.football-matches small {
+  display: block;
+  margin-top: 2px;
+  color: #555b69;
+  font-size: .8125rem;
+  font-weight: 500;
+}
+
+.football-final {
+  background: #eef9e8;
+}
+
+.football-standings :is(th, td):not(:first-child) {
+  text-align: center;
+}
+
+.football-standings :is(th, td):last-child {
+  color: #1c533b;
+  background: #f0f8ed;
+  font-weight: 800;
+}
+
+@media (max-width: 760px) {
+  .football-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .football-callout,
+  .football-hero {
+    background-image: linear-gradient(90deg, #132820f5 0%, #132820a6 100%), url("assets/sgus/football-tournament.webp");
+    background-size: cover, auto 120%;
+  }
+}
+
+@media (max-width: 420px) {
+  .football-day,
+  .football-group {
+    padding-inline: 14px;
+  }
+
+  .football-table :is(th, td) {
+    padding-inline: 8px;
+  }
+
+  .football-table :is(th, td):first-child {
+    padding-left: 14px;
+  }
+
+  .football-standings :is(th, td):not(:first-child) {
+    padding-inline: 5px;
+  }
+
+  .football-matches td:first-child {
+    width: 4.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.football-hero, .football-callout) {
+    scroll-behavior: auto;
+  }
+
+  .football-button {
+    transition: none;
+  }
+}
