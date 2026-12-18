@@ -1,0 +1,428 @@
+.match-tickets {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.match-tickets a {
+  display: inline-flex;
+  justify-content: center;
+  padding: 6px 10px;
+  border: 1px solid #9dc5a8;
+  border-radius: 6px;
+  color: #205639;
+  font-size: .8125rem;
+  font-weight: 750;
+}
+
+.match-tickets a:hover {
+  background: #e5f4e3;
+}
+
+.booking-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.booking-reservations-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid #aeb9af;
+  border-radius: 8px;
+  font-weight: 700;
+  color: #28563a;
+}
+
+.booking-reservations-link span {
+  min-width: 22px;
+  padding: 2px 6px;
+  border-radius: 50px;
+  text-align: center;
+  background: #deeddd;
+  font-size: .8rem;
+}
+
+.booking-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(245px, 320px);
+  gap: 20px;
+  align-items: start;
+}
+
+.booking-workspace[hidden] {
+  display: none;
+}
+
+.booking-main,
+.booking-summary {
+  padding: clamp(16px, 3vw, 30px);
+}
+
+.booking-label,
+.booking-row-label {
+  display: block;
+  font-size: .875rem;
+  font-weight: 750;
+}
+
+.booking-select {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 6px;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid #abb8ac;
+  border-radius: 7px;
+  color: var(--text);
+}
+
+.booking-match-info,
+.booking-seat-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.booking-match-info {
+  margin-top: 10px;
+  font-size: .875rem;
+  color: #57635b;
+}
+
+.booking-match-info strong,
+.booking-seat-heading span {
+  color: #316945;
+}
+
+.booking-main h3,
+.booking-summary h3,
+.booking-history h3 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.booking-stadium,
+.booking-seats {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.stadium-plan {
+  display: grid;
+  grid-template-areas: "a b v" "z field g" "zh e d";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr) minmax(0, 1fr);
+  grid-template-rows: 64px minmax(100px, 1fr) 64px;
+  max-width: 600px;
+  margin: 20px auto 0;
+  padding: clamp(10px, 2vw, 18px);
+  gap: 7px;
+  background: #edf2ed;
+  border: 1px solid #e0e6df;
+  border-radius: 30px;
+}
+
+.booking-sector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 6px 3px;
+  color: #204d33;
+  background: #fff;
+  border: 1px solid #a8c3ad;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.booking-sector small {
+  font-weight: 550;
+  font-size: .75rem;
+}
+
+.booking-sector:hover {
+  background: #e8f4e3;
+}
+
+.booking-sector[aria-pressed="true"] {
+  color: #fff;
+  background: #27623e;
+  border-color: #27623e;
+}
+
+.booking-sector:disabled {
+  color: #69716e;
+  background: #dce1dc;
+  cursor: not-allowed;
+}
+
+.stadium-pitch {
+  grid-area: field;
+  display: grid;
+  place-items: center;
+  min-height: 128px;
+  padding: 12px;
+  background: repeating-linear-gradient(90deg, #49945e 0 16.66%, #4f9e65 16.66% 33.33%);
+  border-radius: 6px;
+}
+
+.pitch-markings {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 95px;
+  border: 2px solid #ffffffce;
+  background: linear-gradient(90deg, transparent calc(50% - 1px), #ffffffcb calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+}
+
+.pitch-markings::before,
+.pitch-markings::after {
+  position: absolute;
+  top: 26%;
+  width: 12%;
+  height: 48%;
+  border: 2px solid #ffffffce;
+  content: "";
+}
+
+.pitch-markings::before { left: -2px; }
+.pitch-markings::after { right: -2px; }
+
+.pitch-markings span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #ffffffce;
+  border-radius: 50%;
+}
+
+.booking-hint {
+  margin: 12px 0 0;
+  font-size: .8125rem;
+  color: #57635b;
+}
+
+.booking-seat-heading span {
+  display: block;
+  font-size: .8125rem;
+}
+
+.booking-row-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.booking-row-label select {
+  width: 72px;
+  margin-top: 0;
+}
+
+.booking-seat-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(42px, 1fr));
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.booking-seat,
+.seat-sample {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #275638;
+  background: #edf7e9;
+  border: 1px solid #a3c6a9;
+  border-radius: 6px;
+  font-weight: 750;
+}
+
+.booking-seat {
+  min-height: 42px;
+  cursor: pointer;
+}
+
+.booking-seat:hover:not(:disabled) {
+  border-color: #265c3c;
+}
+
+.booking-seat[aria-pressed="true"],
+.seat-sample.selected {
+  color: #fff;
+  background: #27623e;
+  border-color: #27623e;
+}
+
+.booking-seat:disabled,
+.seat-sample.booked {
+  color: #777f7b;
+  background: #e5e8e5;
+  border-color: #d5dad6;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.seat-sample {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.booking-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 16px;
+  color: #57635b;
+  font-size: .8rem;
+}
+
+.booking-legend span {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.booking-summary {
+  position: sticky;
+  top: 116px;
+}
+
+.booking-summary-match {
+  margin: 0 0 16px;
+  color: #4b5c51;
+  font-weight: 650;
+}
+
+.booking-selection-empty {
+  margin: 0 0 18px;
+  padding: 16px 12px;
+  color: #57635b;
+  background: #f0f3f0;
+  border-radius: 7px;
+  font-size: .875rem;
+}
+
+.booking-selection-list,
+.booking-history-seats {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.booking-selection-list li {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .875rem;
+}
+
+.booking-remove {
+  padding: 4px 8px;
+  color: #6a3535;
+  background: #fff;
+  border: 1px solid #d5baba;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.booking-confirm {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.booking-confirm:disabled {
+  background: #e0e6df;
+  border-color: #e0e6df;
+  color: #59665b;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.booking-status {
+  margin: 12px 0 0;
+  color: #235d38;
+  font-size: .875rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.booking-status:empty { display: none; }
+.booking-status[data-error="true"] { color: #9c2c32; }
+
+.booking-demo {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.booking-history {
+  margin-top: 26px;
+  scroll-margin-top: 116px;
+}
+
+.booking-history-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px 24px;
+  align-items: center;
+  padding: 18px;
+  margin-top: 10px;
+}
+
+.booking-history-item h4 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.booking-history-seats {
+  margin: 8px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  font-size: .8125rem;
+}
+
+.booking-history-code {
+  color: #4b5c51;
+  font-size: .8125rem;
+  overflow-wrap: anywhere;
+}
+
+.booking-history-item .booking-remove {
+  min-height: 38px;
+}
+
+:is(.booking-sector, .booking-seat, .booking-select, .match-tickets a, .booking-remove):focus-visible {
+  outline: 3px solid #5a46e8;
+  outline-offset: 2px;
+}
+
+@media (max-width: 830px) {
+  .booking-workspace { grid-template-columns: 1fr; }
+  .booking-summary { position: static; }
+}
+
+@media (max-width: 420px) {
+  .match-tickets a { padding-inline: 5px; }
+  .stadium-plan { grid-template-columns: 1fr 1.55fr 1fr; gap: 5px; padding: 8px; border-radius: 14px; }
+  .stadium-pitch { padding: 6px; min-height: 106px; }
+  .booking-sector small { font-size: .67rem; }
+  .booking-seat-list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  .booking-seat { min-height: 38px; }
+  .booking-history-item { grid-template-columns: 1fr; }
+}
